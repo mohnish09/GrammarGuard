@@ -190,7 +190,7 @@ async def take_screenshot_with_errors(text: str, errors: List[Dict[str, Any]]) -
                 <div class="container">
                     <div class="header">Grammar Check Results</div>
                     <div class="text-content" id="textContent">
-                        {text.replace('\n', '<br>')}
+                        {text.replace(chr(10), '<br>')}
                     </div>
                     <div class="stats">
                         Errors found: {len(errors)} | Timestamp: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')}
