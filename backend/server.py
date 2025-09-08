@@ -117,7 +117,10 @@ async def take_screenshot_with_errors(text: str, errors: List[Dict[str, Any]]) -
     """Take a screenshot of text and mark errors with red circles"""
     try:
         async with async_playwright() as p:
-            browser = await p.chromium.launch(headless=True)
+            browser = await p.chromium.launch(
+                headless=True,
+                args=['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
+            )
             page = await browser.new_page()
             
             # Set viewport size
